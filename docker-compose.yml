@@ -1,0 +1,17 @@
+version: '3'
+
+services:
+  revolt-bot:
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    volumes:
+      - bot-data:/usr/src/app
+
+volumes:
+  bot-data:
+    driver: local
+    driver_opts:
+      o: bind
+      type: none
+      device: /opt/revolt/bot/data
